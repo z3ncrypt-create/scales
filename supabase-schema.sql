@@ -84,6 +84,12 @@ ALTER TABLE categories ENABLE ROW LEVEL SECURITY;
 ALTER TABLE products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE product_images ENABLE ROW LEVEL SECURITY;
 
+-- Grant PostgreSQL table privileges (evaluated before RLS)
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE public.stores, public.categories, public.products, public.product_images TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.stores, public.categories, public.products, public.product_images TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated;
+
 -- Drop any existing policies
 DROP POLICY IF EXISTS "Public can view stores" ON stores;
 DROP POLICY IF EXISTS "Public can view visible categories" ON categories;

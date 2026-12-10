@@ -17,7 +17,7 @@
 
 ---
 
-* ## Overview
+## Overview
 
 Scales is an **open-source e-commerce website and product catalogue platform** by Zencrypt, designed for startups, e-commerce brands, and business developers.
 
@@ -32,7 +32,7 @@ It functions as a lightweight, **self-hosted digital product storefront** equipp
 
 Scales is distributed as a clean, ready-to-deploy release package:
 
-**[Download Latest Release: `scales-v1.0.0.zip`](https://github.com/z3ncrypt-create/scales/releases/latest)**
+**[Download Latest Release: `scales-v1.1.0.zip`](https://github.com/z3ncrypt-create/scales/releases/latest)**
 
 Unzip the package, configure your Supabase database keys, and launch.
 
@@ -41,18 +41,19 @@ Unzip the package, configure your Supabase database keys, and launch.
 ## Core Features
 
 * **Customer Storefront (`/`)**:
-  - Mobile-first catalogue interface.
-  - Category navigation, search, and image carousels.
+  - Mobile-first catalogue interface with home-screen install icon support.
+  - Category navigation, live search, and image carousels.
+  - Optional product pricing (products without a fixed price hide the price tag and invite direct WhatsApp inquiries).
   - Direct WhatsApp ordering button routing orders straight to your phone.
 * **Admin Dashboard (`/admin`)**:
   - Dedicated management portal secured with Supabase Authentication.
-  - Add and edit products, update pricing, toggle stock, and reorder categories.
+  - Add and edit products, manage optional pricing, toggle stock, and reorder categories.
   - Customize store name, logo, WhatsApp number, and brand colors.
 * **WhatsApp Ordering System for Small Businesses**:
   - One-click order button that prepares an organized order summary.
   - Sends buyer inquiries and SKU information straight to your phone.
 * **Database Security**:
-  - PostgreSQL Row Level Security (RLS) ensures full data protection.
+  - PostgreSQL Row Level Security (RLS) and explicit role grants ensure full data protection.
 * **Image Optimization**:
   - Uploaded images are automatically compressed and converted to WebP in the browser before storage.
 * **Offline Export**:
@@ -89,7 +90,7 @@ Unzip the package, configure your Supabase database keys, and launch.
 ## Documentation
 
 * **[Requirements & Setup Guide](REQUIREMENTS_AND_SETUP.md)**: Prerequisites, database setup, and local development.
-* **[Hosting Guide](HOSTING_GUIDE.md)**: Deploying to Netlify, Cloudflare Pages, or Vercel.
+* **[Hosting Guide](HOSTING_GUIDE.md)**: Deploying to Cloudflare Workers (recommended), Render Static Sites, or Netlify.
 * **[Database Schema](supabase-schema.sql)**: Complete PostgreSQL setup script.
 
 ---
@@ -98,7 +99,7 @@ Unzip the package, configure your Supabase database keys, and launch.
 
 Scales is released under the **MIT License with Attribution Requirement**.
 
-You are free to use, modify, redistribute, and commercially sell services around Scales. The only condition is that you **must retain the visible "Scales from Zencrypt" attribution notice** (linking to `https://zencrypt.in`) in the footer of customer-facing interfaces and exported documents.
+You are allowed to use, modify, redistribute, and commercially sell services around Scales. The only condition is that you **must retain the visible "Scales from Zencrypt" attribution notice** (linking to `https://zencrypt.in`) in the footer of customer-facing interfaces and exported documents.
 
 See [`LICENSE`](LICENSE) for complete legal terms.
 

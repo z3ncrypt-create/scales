@@ -15,7 +15,7 @@ Before starting, make sure you have:
 
 ## 2. Unpack the Release
 
-1. Download **`scales-v1.0.0.zip`** from the [Releases](https://github.com/z3ncrypt-create/scales/releases/latest) page.
+1. Download **`scales-v1.1.0.zip`** from the [Releases](https://github.com/z3ncrypt-create/scales/releases/latest) page.
 2. Extract the ZIP file to a folder on your computer.
 3. Open a terminal in that folder and install dependencies:
    ```bash
@@ -27,7 +27,7 @@ Before starting, make sure you have:
 ## 3. Database Setup (Supabase)
 
 1. Log into your [Supabase Dashboard](https://supabase.com/dashboard) and click **New project**.
-2. Set a project name and database password.
+2. Set a project name, database password, and select the region closest to your customers.
 3. Once the project is ready, open the **SQL Editor** from the left sidebar.
 4. Click **New query**, paste the entire contents of [`supabase-schema.sql`](supabase-schema.sql), and click **Run**.
 
@@ -35,16 +35,17 @@ This script sets up:
 - Tables: `stores`, `categories`, `products`, `product_images`.
 - Performance indexes.
 - Storage bucket: `catalogue-images` (for product photos and store logos).
-- PostgreSQL Row Level Security (RLS) rules.
+- PostgreSQL table `GRANT` permissions and Row Level Security (RLS) rules.
 
 ---
 
 ## 4. Create the Admin User
 
-1. In your Supabase Dashboard, go to **Authentication** ➔ **Users**.
-2. Click **Add user** ➔ **Create user**.
+1. In your Supabase Dashboard, go to **Authentication** -> **Users**.
+2. Click **Add user** -> **Create new user**.
 3. Enter your admin email and a strong password.
-4. Click **Create user**.
+4. Keep **Auto Confirm User** enabled so you can sign in immediately.
+5. Click **Create user**.
 
 ---
 
@@ -54,11 +55,12 @@ This script sets up:
    ```bash
    cp .env.example .env
    ```
-2. Open `.env` and enter your Supabase project credentials (found in **Project Settings** ➔ **API**):
+2. Open `.env` and enter your Supabase project credentials (found in **Project Settings** -> **Data API / API Keys**):
    ```env
    VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-   VITE_SUPABASE_ANON_KEY=your-anon-public-key
+   VITE_SUPABASE_ANON_KEY=your-publishable-or-anon-key
    ```
+   > **Important**: `VITE_SUPABASE_URL` must be your root project URL (do **not** append `/rest/v1/`). For `VITE_SUPABASE_ANON_KEY`, use your Supabase Publishable (`sb_publishable_...`) or legacy `anon` public key — never use your secret/`service_role` key.
 
 ---
 
